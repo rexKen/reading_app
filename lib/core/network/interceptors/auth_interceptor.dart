@@ -14,11 +14,14 @@ class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required TokenStore tokenStore,
     required RefreshTokenFunc onRefresh,
+    this.onSessionExpired,
   })  : _tokenStore = tokenStore,
         _onRefresh = onRefresh;
 
   final TokenStore _tokenStore;
   final RefreshTokenFunc _onRefresh;
+  /// refresh 失败 / token 完全失效时回调（用于通知 AppBloc 切到未登录态并跳 /login）
+  final void Function()? onSessionExpired;
 
   @override
   Future<void> onRequest(
@@ -54,6 +57,7 @@ class AuthInterceptor extends Interceptor {
     final ok = await _onRefresh();
     if (!ok) {
       await _tokenStore.clear();
+      onSessionExpired?.call();
       return handler.next(err);
     }
 

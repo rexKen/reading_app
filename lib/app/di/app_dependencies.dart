@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/database/app_database.dart';
 import '../../core/network/api_service.dart';
 import '../../core/network/dio_client.dart';
@@ -41,8 +43,15 @@ class AppDependencies {
 
   ApiService get api => dioClient.api;
 
+  /// Session 失效事件总线（dio 401 refresh 失败 / token 清空 时触发）。
+  /// AppBloc 监听并自动 logout → 路由跳 /login。
+  final StreamController<void> sessionExpired = StreamController<void>.broadcast();
+
   /// 工厂：组装所有单例依赖。
-  factory AppDependencies.create() {
+  ///
+  /// 用 `static` 而非 `factory` 是为了在内部能正常访问实例字段
+  /// `sessionExpired`（factory 在 static context 里不能写 `this.xxx`）。
+  static AppDependencies create() {
     final database = AppDatabase();
     final tokenStore = SecureTokenStore();
     final dioClient = DioClient(tokenStore);
@@ -73,11 +82,8 @@ class AppDependencies {
       db: database,
       api: dioClient.api,
     );
-    // 注意：startConnectivityWatcher() 不在 AppDependencies.create() 启动，
-    // 改为登录后再启（见 AuthCubit._afterAuthSuccess），避免启动时 dio 风暴
-    // 影响输入流畅度。
 
-    return AppDependencies._(
+    final deps = AppDependencies._(
       database: database,
       tokenStore: tokenStore,
       dioClient: dioClient,
@@ -89,5 +95,17 @@ class AppDependencies {
       statsRepository: statsRepository,
       syncEngine: syncEngine,
     );
+
+    // 把 session 失效回调接到 AuthRepository.logout + 触发 AppBloc 监听 logout
+    dioClient.onSessionExpired = () async {
+      await authRepository.logout();
+      deps.sessionExpired.add(null);
+    };
+
+    // 注意：startConnectivityWatcher() 不在 AppDependencies.create() 启动，
+    // 改为登录后再启（见 AuthCubit._afterAuthSuccess），避免启动时 dio 风暴
+    // 影响输入流畅度。
+
+    return deps;
   }
 }

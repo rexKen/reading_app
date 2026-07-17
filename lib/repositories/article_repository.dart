@@ -75,11 +75,8 @@ class ArticleRepository {
       final companions = items.map(_articleToCompanion).toList();
       // ignore: avoid_print
       print('[ArticleRepo] built ${companions.length} companions');
-      // 首次拉取用 replaceAll=true 清掉旧数据；后续翻页用 replaceAll=false
-      // 否则 loadMore 会把已经拉到本地的 20 条全删只剩 4 条
-      await _dao.upsertAll(companions, replaceAll: page == 1);
-      // ignore: avoid_print
-      print('[ArticleRepo] upsertAll ok (replaceAll=${page == 1})');
+      await _dao.upsertAll(companions);
+      print('[ArticleRepo] upsertAll ok');
     } catch (e, st) {
       // ignore: avoid_print
       print('[ArticleRepo] ERROR during _articleToCompanion / upsertAll: $e');
@@ -144,8 +141,15 @@ class ArticleRepository {
       id: Value(a.id),
       title: a.title,
       content: a.content,
+      category: Value(a.category),
+      difficulty: Value(a.difficulty),
+      wordCount: Value(a.wordCount),
+      isPublished: Value(a.isPublished),
       // 服务端下发的已发布文章，本地视为"已下载"（用于离线阅读）
       isDownloaded: const Value(true),
+      version: Value(a.version),
+      createdAt: Value(a.createdAt ?? DateTime.now()),
+      updatedAt: Value(a.updatedAt ?? DateTime.now()),
     );
   }
 }

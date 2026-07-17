@@ -8,6 +8,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../models/article.dart';
 import '../../../repositories/article_repository.dart';
+import '../../home/view/home_page.dart';
 import '../bloc/articles_bloc.dart';
 import '../widgets/article_filter_bar.dart';
 import '../widgets/article_card.dart';
@@ -37,6 +38,11 @@ class _ArticlesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          tooltip: '菜单',
+          onPressed: () => HomePage.scaffoldKey.currentState?.openDrawer(),
+        ),
         title: const Text('英语阅读'),
         actions: [
           IconButton(

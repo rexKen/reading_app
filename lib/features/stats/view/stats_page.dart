@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/di/app_dependencies.dart';
+import '../../home/view/home_page.dart';
 import '../cubit/stats_cubit.dart';
 
 class StatsPage extends StatelessWidget {
@@ -32,7 +33,14 @@ class _StatsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('统计')),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          tooltip: '菜单',
+          onPressed: () => HomePage.scaffoldKey.currentState?.openDrawer(),
+        ),
+        title: const Text('统计'),
+      ),
       body: BlocBuilder<StatsCubit, StatsState>(
         builder: (context, state) {
           if (state.loading) {

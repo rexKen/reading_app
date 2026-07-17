@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/di/app_dependencies.dart';
+import '../../home/view/home_page.dart';
 import '../cubit/vocabulary_cubit.dart';
 
 class VocabularyPage extends StatelessWidget {
@@ -28,6 +29,11 @@ class _VocabularyView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          tooltip: '菜单',
+          onPressed: () => HomePage.scaffoldKey.currentState?.openDrawer(),
+        ),
         title: const Text('生词本'),
       ),
       floatingActionButton: FloatingActionButton(

@@ -33,8 +33,9 @@ class _LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<_LoginView> {
-  final _usernameCtrl = TextEditingController();
-  final _passwordCtrl = TextEditingController();
+  // dev 模式默认填好 admin/admin123，避免每次手动输入
+  final _usernameCtrl = TextEditingController(text: 'admin');
+  final _passwordCtrl = TextEditingController(text: 'admin123');
 
   @override
   void dispose() {
@@ -87,7 +88,7 @@ class _LoginViewState extends State<_LoginView> {
                   controller: _passwordCtrl,
                   obscureText: true,
                   decoration: const InputDecoration(
-                    labelText: '密码',
+                    labelText: '密码 (dev: admin123)',
                     prefixIcon: Icon(Icons.lock_outline),
                   ),
                   onSubmitted: (_) => _submit(context),

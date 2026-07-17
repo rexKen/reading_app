@@ -14,14 +14,16 @@ class ArticleDao extends DatabaseAccessor<AppDatabase> with _$ArticleDaoMixin {
   ArticleDao(super.db);
 
   /// 批量写入/更新文章（同步 pull 时使用）。
-  /// - [replaceAll]=true：先 DELETE 全表再 INSERT（首次拉取或强制同步时用）
-  /// - [replaceAll]=false：只 upsert 新条目（loadMore 翻页用，不动已有的）
-  Future<void> upsertAll(List<ArticlesCompanion> items,
-      {bool replaceAll = true}) async {
+  ///
+  /// 永远用 `INSERT OR REPLACE`（Drift 的 `onConflict: DoUpdate`）：
+  /// - 已存在的主键 → UPDATE 该行字段
+  /// - 不存在 → INSERT
+  /// - 本地有但服务端不返回的文章 → 保留（不影响）
+  ///
+  /// **不 DELETE articles**：会触发 `favorites.ON DELETE CASCADE` 把收藏删光，
+  /// 还会 `vocabulary.article_id SET NULL`。
+  Future<void> upsertAll(List<ArticlesCompanion> items) async {
     await batch((b) {
-      if (replaceAll) {
-        b.deleteWhere(articles, (_) => const Constant(true));
-      }
       for (final item in items) {
         // 用 onConflict: DoUpdate 替换已存在的主键
         b.insert(articles, item, onConflict: DoUpdate((_) => item));

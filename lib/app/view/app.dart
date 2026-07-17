@@ -33,8 +33,12 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
-    _appBloc = AppBloc(authRepository: widget.dependencies.authRepository);
+    _appBloc = AppBloc(
+      authRepository: widget.dependencies.authRepository,
+      dependencies: widget.dependencies,
+    );
     _router = createRouter(_appBloc);
+    // 注：AppDependencies.create() 在别处被调用；这里 _appBloc 只是绑定现有 deps
   }
 
   @override

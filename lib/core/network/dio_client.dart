@@ -47,6 +47,10 @@ class DioClient {
             return false;
           }
         },
+        onSessionExpired: () {
+          // 401 refresh 失败 → 清 token + 通知 AppBloc logout → 路由跳 /login
+          _onSessionExpired?.call();
+        },
       ),
     );
     // 调试期日志压主线程会让输入卡顿。默认关闭，需要时传 --dart-define=DIO_LOG=true。
@@ -67,6 +71,12 @@ class DioClient {
   final TokenStore _tokenStore;
   late final Dio _dio;
   late final ApiService _api;
+
+  // 401 refresh 失败时由 AuthInterceptor 触发，外部注入实现
+  void Function()? _onSessionExpired;
+
+  /// 注入 session 失效回调（由 AppDependencies.create() 调用）
+  set onSessionExpired(void Function()? cb) => _onSessionExpired = cb;
 
   Dio get dio => _dio;
 

@@ -6,6 +6,7 @@ import '../../../app/di/app_dependencies.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../home/view/home_page.dart';
 import '../cubit/favorites_cubit.dart';
 
 class FavoritesPage extends StatelessWidget {
@@ -33,7 +34,14 @@ class _FavoritesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('收藏')),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          tooltip: '菜单',
+          onPressed: () => HomePage.scaffoldKey.currentState?.openDrawer(),
+        ),
+        title: const Text('收藏'),
+      ),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) {
           if (state.items.isEmpty) {
