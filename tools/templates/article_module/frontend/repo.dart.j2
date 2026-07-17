@@ -1,0 +1,25 @@
+import '../../../core/network/api_service.dart';
+import '../../../models/{{snake}}.dart';
+
+/// {{camel}} 仓储（脚手架生成）。
+class {{camel}}Repository {
+  {{camel}}Repository({required ApiService api}) : _api = api;
+  final ApiService _api;
+
+  Future<List<{{camel}}>> list({int limit = 20, int offset = 0}) async {
+    final resp = await _api.dio.get('/{{snake}}s',
+        queryParameters: {'limit': limit, 'offset': offset});
+    final data = resp.data as List;
+    return data.map((j) => {{camel}}.fromJson(j as Map<String, dynamic>)).toList();
+  }
+
+  Future<{{camel}}> get(int id) async {
+    final resp = await _api.dio.get('/{{snake}}s/$id');
+    return {{camel}}.fromJson(resp.data as Map<String, dynamic>);
+  }
+
+  Future<{{camel}}> create({{camel}} item) async {
+    final resp = await _api.dio.post('/{{snake}}s', data: item.toJson());
+    return {{camel}}.fromJson(resp.data as Map<String, dynamic>);
+  }
+}

@@ -1,0 +1,16 @@
+"""{{camel}} 路由（纯后端，无前端）"""
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/{{snake}}s", tags=["{{camel}}"])
+
+
+@router.get("")
+async def list_items():
+    """列出 {{snake}}s（脚手架占位）"""
+    return {"items": [], "message": "{{camel}} API ready. 替换此路由。"}
+
+
+@router.get("/{item_id}")
+async def get_item(item_id: int):
+    """获取单个 {{snake}}（脚手架占位）"""
+    return {"id": item_id, "message": "TODO: 实现"}

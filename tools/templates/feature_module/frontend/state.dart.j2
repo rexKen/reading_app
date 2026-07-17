@@ -1,0 +1,17 @@
+import 'package:equatable/equatable.dart';
+
+class {{camel}}State extends Equatable {
+  const {{camel}}State({this.loading = false, this.error});
+  final bool loading;
+  final String? error;
+
+  {{camel}}State copyWith({bool? loading, String? error}) {
+    return {{camel}}State(
+      loading: loading ?? this.loading,
+      error: error,
+    );
+  }
+
+  @override
+  List<Object?> get props => [loading, error];
+}

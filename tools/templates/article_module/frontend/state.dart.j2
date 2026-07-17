@@ -1,0 +1,30 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../models/{{snake}}.dart';
+
+class {{camel}}State extends Equatable {
+  const {{camel}}State({
+    this.items = const [],
+    this.loading = false,
+    this.error,
+  });
+
+  final List<{{camel}}> items;
+  final bool loading;
+  final String? error;
+
+  {{camel}}State copyWith({
+    List<{{camel}}>? items,
+    bool? loading,
+    String? error,
+  }) {
+    return {{camel}}State(
+      items: items ?? this.items,
+      loading: loading ?? this.loading,
+      error: error,
+    );
+  }
+
+  @override
+  List<Object?> get props => [items, loading, error];
+}

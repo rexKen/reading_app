@@ -1,0 +1,24 @@
+import 'package:bloc/bloc.dart';
+
+import '../../../models/{{snake}}.dart';
+import '../../../repositories/{{snake}}_repository.dart';
+import '{{snake}}_state.dart';
+
+/// {{camel}} 业务逻辑（脚手架生成）。
+class {{camel}}Cubit extends Cubit<{{camel}}State> {
+  {{camel}}Cubit({required {{camel}}Repository repository})
+      : _repo = repository,
+        super(const {{camel}}State());
+
+  final {{camel}}Repository _repo;
+
+  Future<void> load() async {
+    emit(state.copyWith(loading: true, error: null));
+    try {
+      final items = await _repo.list();
+      emit(state.copyWith(loading: false, items: items));
+    } catch (e) {
+      emit(state.copyWith(loading: false, error: e.toString()));
+    }
+  }
+}

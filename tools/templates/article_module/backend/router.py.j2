@@ -1,0 +1,35 @@
+"""{{camel}} 路由"""
+from typing import List
+
+from fastapi import APIRouter, Depends
+
+from app.dependencies import get_{{snake}}_service
+from app.schemas.{{snake}} import {{camel}}Create, {{camel}}Out
+from app.services.{{snake}}_service import {{camel}}Service
+
+router = APIRouter(prefix="/{{snake}}s", tags=["{{camel}}"])
+
+
+@router.get("", response_model=List[{{camel}}Out])
+async def list_items(
+    limit: int = 20,
+    offset: int = 0,
+    svc: {{camel}}Service = Depends(get_{{snake}}_service),
+):
+    return await svc.list(limit=limit, offset=offset)
+
+
+@router.get("/{item_id}", response_model={{camel}}Out)
+async def get_item(
+    item_id: int,
+    svc: {{camel}}Service = Depends(get_{{snake}}_service),
+):
+    return await svc.get(item_id)
+
+
+@router.post("", response_model={{camel}}Out)
+async def create_item(
+    body: {{camel}}Create,
+    svc: {{camel}}Service = Depends(get_{{snake}}_service),
+):
+    return await svc.create(body.model_dump())

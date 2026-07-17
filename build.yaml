@@ -1,0 +1,15 @@
+targets:
+  $default:
+    builders:
+      # Drift 代码生成配置
+      drift_dev:
+        options:
+          # 生成可空字段的命名参数，便于同步层构造 Companion
+          named_parameters: true
+          # 使用新的 Drift 数据类命名（去掉表名后缀等）
+          store_date_time_values_as_text: true
+      # freezed / json_serializable 保持默认
+      json_serializable:
+        options:
+          field_rename: snake
+          explicit_to_json: true

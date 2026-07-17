@@ -1,0 +1,19 @@
+"""{{camel}} 服务层"""
+from typing import Optional
+
+from app.models.{{snake}} import {{camel}}
+from app.repositories.{{snake}}_repo import {{camel}}Repository
+
+
+class {{camel}}Service:
+    def __init__(self, repo: {{camel}}Repository):
+        self.repo = repo
+
+    async def get(self, item_id: int) -> Optional[{{camel}}]:
+        return await self.repo.get(item_id)
+
+    async def list(self, limit: int = 20, offset: int = 0) -> list[{{camel}}]:
+        return await self.repo.list(limit=limit, offset=offset)
+
+    async def create(self, data: dict) -> {{camel}}]:
+        return await self.repo.create(data)

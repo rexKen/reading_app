@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../cubit/{{snake}}_cubit.dart';
+import '../cubit/{{snake}}_state.dart';
+
+/// {{camel}} 列表/详情页（脚手架生成）。
+class {{camel}}Page extends StatelessWidget {
+  const {{camel}}Page({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => {{camel}}Cubit()..load(),
+      child: const _{{camel}}View(),
+    );
+  }
+}
+
+class _{{camel}}View extends StatelessWidget {
+  const _{{camel}}View();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('{{camel}}')),
+      body: BlocBuilder<{{camel}}Cubit, {{camel}}State>(
+        builder: (_, state) {
+          if (state.loading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (state.error != null) {
+            return Center(child: Text('Error: ${state.error}'));
+          }
+          if (state.items.isEmpty) {
+            return const Center(child: Text('No items'));
+          }
+          return ListView.builder(
+            itemCount: state.items.length,
+            itemBuilder: (_, i) {
+              final item = state.items[i];
+              return ListTile(
+                title: Text('Item #${item.id}'),
+                subtitle: Text(item.title),
+                onTap: () => context.push('/{{snake}}s/${item.id}'),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
